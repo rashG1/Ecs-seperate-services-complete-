@@ -42,6 +42,7 @@ resource "aws_autoscaling_group" "ecs" {
     key                 = "AmazonECSManaged"
     value               = "true"
     propagate_at_launch = true
+  
   }
 }
 
@@ -56,6 +57,10 @@ resource "aws_ecs_capacity_provider" "this" {
       target_capacity = 80
     }
   }
+  tags = {
+  Owner = "Rashmika"
+  }
+
 }
 
 resource "aws_ecs_cluster_capacity_providers" "this" {
@@ -69,6 +74,9 @@ resource "aws_ecs_cluster_capacity_providers" "this" {
     capacity_provider = aws_ecs_capacity_provider.this.name
     weight            = 1
   }
+
+ 
+
 }
 
 

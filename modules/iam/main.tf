@@ -10,6 +10,10 @@ resource "aws_iam_role" "ecs_instance_role" {
       Action = "sts:AssumeRole"
     }]
   })
+  tags = {
+  Owner = "Rashmika"
+}
+
 }
 
 resource "aws_iam_role_policy_attachment" "ecs_instance_attach" {
@@ -22,7 +26,7 @@ resource "aws_iam_instance_profile" "ecs_profile" {
   role = aws_iam_role.ecs_instance_role.name
 }
 
-# ECS Task Execution Role (for tasks)
+
 resource "aws_iam_role" "ecs_task_execution_role" {
   name = "ecs-task-execution-role"
 

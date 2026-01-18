@@ -1,5 +1,5 @@
-variable "region" { default = "ap-south-1" }
-variable "env" { default = "assignment" }
+variable "region" { default = "us-east-1" }
+variable "env" { default = "Rash-APP" }
 
 variable "vpc_cidr" { default = "10.70.0.0/16" }
 

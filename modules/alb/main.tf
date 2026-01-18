@@ -3,6 +3,10 @@ resource "aws_lb" "this" {
   load_balancer_type = "application"
   subnets            = var.public_subnet_ids
   security_groups    = [var.alb_sg_id]
+
+  tags = {
+    Owner = "Rashmika"
+  }
 }
 
 resource "aws_lb_target_group" "this" {
@@ -21,6 +25,9 @@ resource "aws_lb_target_group" "this" {
     unhealthy_threshold = 2
     matcher             = "200-399"
   }
+  tags = {
+    Owner = "Rashmika"
+  }
 }
 
 
@@ -34,5 +41,8 @@ resource "aws_lb_listener" "http" {
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.this.arn
+  }
+  tags = {
+    Owner = "Rashmika"
   }
 }

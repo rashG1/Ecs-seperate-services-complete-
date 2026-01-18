@@ -37,7 +37,8 @@ module "app_task" {
                     ]
     environment = [
     { name = "REDIS_HOST", value = "redis.service.local" },
-    { name = "MONGO_URL", value = "mongodb://mongo.service.local:27017/db" }
+    { name = "REDIS_PORT", value = "6379" },
+    { name = "MONGO_URL", value = "mongodb://mongo.service.local:27017/database" }
     ]
     logConfiguration = {
       logDriver = "awslogs"
@@ -83,6 +84,7 @@ module "app_service" {
     module.redis_service,
     module.mongo_service
   ]
+  
 }
 
 resource "aws_service_discovery_service" "redis" {
@@ -179,7 +181,7 @@ module "redis_service" {
   capacity_provider    = module.ecs_capacity_provider.name
   enable_lb            = false
   private_subnet_ids   = module.vpc.private_subnet_ids
-  ecs_task_sg_id       = module.security_groups.ecs_task_sg_id
+  ecs_task_sg_id       = module.security_groups.redis_sg_id
   target_group_arn     = ""
   enable_discovery   = true
   discovery_arn      = aws_service_discovery_service.redis.arn
@@ -195,7 +197,7 @@ module "mongo_service" {
   capacity_provider    = module.ecs_capacity_provider.name
   enable_lb            = false
   private_subnet_ids   = module.vpc.private_subnet_ids
-  ecs_task_sg_id       = module.security_groups.ecs_task_sg_id
+  ecs_task_sg_id       = module.security_groups.mongo_sg_id
   target_group_arn     = ""
   enable_discovery   = true
   discovery_arn      = aws_service_discovery_service.mongo.arn
